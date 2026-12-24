@@ -1,0 +1,40 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Test the decisions
+        run: dotnet test tests/HoldPad.Core.Tests -c Release
+      - name: Build the app
+        run: dotnet publish src/HoldPad -c Release -r win-x64 -o build
+      - name: Test the app
+        run: |
+          $app = Start-Process build/HoldPad.exe -ArgumentList '--self-test', 'result' -PassThru
+          $null = $app.Handle # Without this, PowerShell loses the exit code.
+          if (-not $app.WaitForExit(120000)) { $app.Kill(); throw 'The self-test did not finish.' }
+          Get-Content result/results.txt
+          if ($app.ExitCode -ne 0) { throw 'The self-test found a problem.' }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Self-test pictures
+          path: result
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v7
+        with:
+          name: HoldPad
+          path: build/HoldPad.exe

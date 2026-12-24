@@ -1,0 +1,17 @@
+<Window x:Class="HoldPad.KeyWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Choose a hold key" Icon="/Assets/HoldPad.ico" Width="400" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen" FontSize="14">
+    <StackPanel Margin="24">
+        <TextBlock Text="Press the key you want to hold" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+        <Border x:Name="KeyFrame" CornerRadius="12" Height="76" Margin="0,18" HorizontalAlignment="Center" MinWidth="220" Padding="20,0">
+            <TextBlock x:Name="KeyName" Text="…" FontSize="26" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <TextBlock x:Name="Note" TextWrapping="Wrap" TextAlignment="Center" MinHeight="58" Opacity="0.75"/>
+        <DockPanel Margin="0,16,0,0" LastChildFill="False">
+            <Button Content="Cancel" Padding="16,6" Focusable="False" Click="OnCancel"/>
+            <Button x:Name="UseButton" Style="{DynamicResource AccentButtonStyle}" DockPanel.Dock="Right" Content="Use this key" Padding="16,6" Focusable="False" IsEnabled="False" Click="OnUse"/>
+        </DockPanel>
+    </StackPanel>
+</Window>

@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Version>0.1.0</Version>
+    <Authors>Garv Jindal</Authors>
+    <Copyright>Copyright © 2026 Garv Jindal. MIT License.</Copyright>
+  </PropertyGroup>
+</Project>

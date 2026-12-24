@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HoldPad.Core/HoldPad.Core.csproj" />
+    <Project Path="src/HoldPad/HoldPad.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HoldPad.Core.Tests/HoldPad.Core.Tests.csproj" />
+  </Folder>
+</Solution>
